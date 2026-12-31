@@ -60,12 +60,19 @@
   ],
   "alat": [
    "SQL",
-   "Excel"
+   "Python",
+   "JavaScript"
   ],
-  "angka": null,
-  "ket": null,
-  "data": null,
-  "link": null
+  "angka": "25% → 69%",
+  "ket": {
+   "id": "pelanggan Utama dan porsi pendapatan beridentitas",
+   "en": "top customers and their share of identified revenue"
+  },
+  "data": {
+   "id": "Data publik",
+   "en": "Public data"
+  },
+  "link": "penjualan.html"
  },
  {
   "judul": {
