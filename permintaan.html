@@ -12,7 +12,7 @@
 <figcaption id="ket" aria-live="polite"></figcaption><div class="legend"><span><i style="background:#1f7a6d"></i>Stok di gudang</span><span><i style="background:#c9820a"></i>Stok pengaman (21 unit)</span></div></figure>
 
 <h3>Masalah</h3><p>Permintaan naik turun mengikuti musim, dengan puncak di Juli. Stok harus cukup tanpa menumpuk.</p>
-<h3>Metode</h3><ol><li>Melatih 4 model ramalan pada data 2013–2016.</li><li>Mengujinya pada 2017. Model dekomposisi meleset rata-rata <b>3,84 unit/hari</b> (patokan: <b>5,10</b>).</li><li>Menghitung stok pengaman, titik pesan ulang, dan EOQ.</li><li>Menyusun jadwal optimal dengan MILP:</li></ol><div class="math">\[\min Z=\sum_{t=1}^{12}(S\,y_t+h\,I_t)\]</div><div class="math">\[I_t=I_{t-1}+x_t-D_t,\quad x_t\le K\,y_t,\quad I_t\ge SS,\quad y_t\in\{0,1\}\]</div>
+<h3>Metode</h3><ol><li>Melatih 4 model ramalan pada data 2013–2016.</li><li>Mengujinya pada 2017. Model dekomposisi meleset rata-rata <b>3,84 unit/hari</b> (patokan: <b>5,10</b>).</li><li>Menghitung stok pengaman, titik pesan ulang, dan EOQ.</li><li>Menyusun jadwal optimal dengan MILP:</li></ol><div class="math">\[\min Z=\sum_{t=1}^{12}(S\,y_t+h\,I_t)\]</div><div class="math">\[\begin{aligned} I_t&=I_{t-1}+x_t-D_t\\ x_t&\le K\,y_t\\ I_t&\ge SS\\ y_t&\in\{0,1\}\end{aligned}\]</div>
 <h3>Hasil</h3><div class="scroll"><table><tr><th>Ukuran</th><th>Standar</th><th>Optimal</th><th>Perubahan</th></tr>
 <tr><td>Jumlah pesan</td><td>12</td><td>6</td><td>−50%</td></tr><tr><td>Total biaya (Rp)</td><td>1.842.000</td><td>1.604.500</td><td>−12,9%</td></tr><tr><td>Stok tertinggi (unit)</td><td>921</td><td>1.705</td><td>+85%</td></tr></table></div>
 <p>Jika stok yang berputar sepanjang bulan ikut dihitung, penghematannya 9,4%.</p>

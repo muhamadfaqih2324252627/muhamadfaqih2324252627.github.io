@@ -4,9 +4,8 @@ const ART={"supply-chain":'<rect x="20" y="35" width="90" height="50" rx="6" fil
 "data":'<ellipse cx="50" cy="28" rx="30" ry="10" fill="#ffd43b"/><path d="M20 28v55c0 14 60 14 60 0V28c0 14-60 14-60 0" fill="#0c8599"/><path d="M95 85l25-30 20 14 40-48" stroke="#e8590c" stroke-width="7" fill="none"/>'};
 const art=b=>`<svg class="art" viewBox="0 0 200 110" aria-hidden="true">${ART[b]}</svg>`;
 document.addEventListener('DOMContentLoaded',()=>{
-const B={"supply-chain":"Supply Chain","riset-operasi":"Riset Operasi","konsultan":"Konsultan","data":"Data"};
-document.body.insertAdjacentHTML('afterbegin','<div class="top"><a href="index.html">Beranda</a>'+Object.entries(B).map(([k,v])=>`<a href="index.html?bidang=${k}">${v}</a>`).join('')+'</div>');
-document.body.insertAdjacentHTML('beforeend','<div class="foot"><b>Muhamad Faqih</b><br>Matematika IPB University<br><a href="mailto:muhamad.faqih.kerja@gmail.com">Email</a><a href="https://www.linkedin.com/in/muhamadfaqih2324252627">LinkedIn</a><a href="https://github.com/muhamadfaqih2324252627">GitHub</a></div>');
+document.body.insertAdjacentHTML('afterbegin','<div class="top"><a href="index.html">🏠 Beranda</a><a href="index.html#h2">📊 Proyek</a><a href="index.html#alat">🛠️ Keahlian</a><a href="#kontak-bawah">✉️ Kontak</a></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="foot" id="kontak-bawah"><b>Muhamad Faqih</b><br>Matematika IPB University<br><a href="mailto:muhamad.faqih.kerja@gmail.com">Email</a><a href="https://www.linkedin.com/in/muhamadfaqih2324252627">LinkedIn</a><a href="https://github.com/muhamadfaqih2324252627">GitHub</a></div>');
 const k=document.body.dataset.b,h=document.querySelector('main h1');
 if(k&&h){const d=document.createElement('div');d.className='hero';h.before(d);d.innerHTML=art(k);d.append(h)}
 const re=/([−+-]?\d+(?:,\d+)?%|(?:Rp|£)\s?\d[\d.]*(?:,\d+)?(?: jt| ribu)?)/g;
