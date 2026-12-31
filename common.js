@@ -12,3 +12,6 @@ const re=/([−+-]?\d+(?:,\d+)?%|(?:Rp|£)\s?\d[\d.]*(?:,\d+)?(?: jt| ribu)?)/g;
 document.querySelectorAll('main p:not([id]),main li,main td').forEach(e=>[...e.childNodes].forEach(n=>{if(n.nodeType!==3||!re.test(n.data))return;const s=document.createElement('span');s.textContent=n.data;s.innerHTML=s.innerHTML.replace(re,'<strong>$1</strong>');n.replaceWith(s)}));
 document.querySelectorAll('svg[viewBox^="0 0 7"]').forEach(v=>{const w=document.createElement('div');w.className='chart';v.before(w);w.append(v)});
 if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}]});});
+const IKON={Python:'🐍',Excel:'📊',JavaScript:'⚡',SQL:'🗄️',R:'📈',SPSS:'🧮',Email:'✉️',LinkedIn:'💼',GitHub:'💻'};
+const kotak=(n,u)=>`<${u?`a href="${u}"`:'div'} class="tile"><span><b>${IKON[n]||'🔧'}</b><img src="logo/${n.toLowerCase()}.png" alt="" onload="this.previousSibling.remove()" onerror="this.remove()"></span>${n}</${u?'a':'div'}>`;
+document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('.foot');f.querySelectorAll('a').forEach(a=>a.remove());f.insertAdjacentHTML('beforeend','<div class="tiles">'+kotak('Email','mailto:muhamad.faqih.kerja@gmail.com')+kotak('LinkedIn','https://www.linkedin.com/in/muhamadfaqih2324252627')+kotak('GitHub','https://github.com/muhamadfaqih2324252627')+'</div>')});
