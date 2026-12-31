@@ -37,7 +37,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:v
 <footer>Proyek berikutnya akan ditambahkan di halaman ini.</footer></main>
 <script>
 // ISI DI SINI
-const PROFIL={email:"muhamad.faqih.kerja@gmail.com",linkedin:"https://www.linkedin.com/in/muhamadfaqih2324252627",github:"",foto:"Foto.png"}; // contoh foto: "foto.jpg"
+const PROFIL={email:"muhamad.faqih.kerja@gmail.com",linkedin:"https://www.linkedin.com/in/muhamadfaqih2324252627",github:"https://muhamadfaqih2324252627.github.io/",foto:"Foto.png"}; // contoh foto: "foto.jpg"
 const n=document.getElementById('kontak');
 [["Email",PROFIL.email&&"mailto:"+PROFIL.email],["LinkedIn",PROFIL.linkedin],["GitHub",PROFIL.github]].forEach(([t,u])=>{if(u)n.insertAdjacentHTML('beforeend',`<a href="${u}">${t}</a>`)});
 if(PROFIL.foto){const f=document.getElementById('foto');f.style.backgroundImage=`url("${PROFIL.foto}")`;f.textContent=""}
