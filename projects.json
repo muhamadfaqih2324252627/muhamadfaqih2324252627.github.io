@@ -84,12 +84,19 @@
    "riset-operasi"
   ],
   "alat": [
-   "Python"
+   "Python",
+   "JavaScript"
   ],
-  "angka": null,
-  "ket": null,
-  "data": null,
-  "link": null
+  "angka": "−53,3%",
+  "ket": {
+   "id": "total jarak dengan satu depot baru",
+   "en": "total distance with one new depot"
+  },
+  "data": {
+   "id": "Data benchmark publik + asumsi",
+   "en": "Public benchmark + assumptions"
+  },
+  "link": "depot.html"
  },
  {
   "judul": {
