@@ -1,0 +1,190 @@
+[
+ {
+  "judul": {
+   "id": "Peramalan permintaan dan jadwal pemesanan",
+   "en": "Demand forecasting and order planning"
+  },
+  "bidang": [
+   "supply-chain",
+   "riset-operasi",
+   "data"
+  ],
+  "alat": [
+   "Python",
+   "Excel",
+   "JavaScript"
+  ],
+  "angka": "−12,9%",
+  "ket": {
+   "id": "biaya pesan + simpan stok akhir bulan",
+   "en": "ordering + month-end holding cost"
+  },
+  "data": {
+   "id": "Data publik + asumsi biaya",
+   "en": "Public data + assumed costs"
+  },
+  "link": "permintaan.html"
+ },
+ {
+  "judul": {
+   "id": "Optimasi rute pengiriman",
+   "en": "Delivery route optimization"
+  },
+  "bidang": [
+   "supply-chain",
+   "riset-operasi"
+  ],
+  "alat": [
+   "Python",
+   "JavaScript"
+  ],
+  "angka": "−9,2%",
+  "ket": {
+   "id": "jarak dibanding tetangga terdekat",
+   "en": "distance vs nearest neighbor"
+  },
+  "data": {
+   "id": "Data benchmark publik",
+   "en": "Public benchmark data"
+  },
+  "link": "rute.html"
+ },
+ {
+  "judul": {
+   "id": "Analisis penjualan dengan SQL",
+   "en": "Sales analysis with SQL"
+  },
+  "bidang": [
+   "data",
+   "konsultan"
+  ],
+  "alat": [
+   "SQL",
+   "Excel"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ },
+ {
+  "judul": {
+   "id": "Lokasi depot optimal",
+   "en": "Optimal depot location"
+  },
+  "bidang": [
+   "supply-chain",
+   "riset-operasi"
+  ],
+  "alat": [
+   "Python"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ },
+ {
+  "judul": {
+   "id": "Penjadwalan asisten dengan ILP",
+   "en": "Assistant scheduling with ILP"
+  },
+  "bidang": [
+   "riset-operasi"
+  ],
+  "alat": [
+   "Python",
+   "Excel"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ },
+ {
+  "judul": {
+   "id": "Studi kasus: mengapa laba turun",
+   "en": "Case study: why profit fell"
+  },
+  "bidang": [
+   "konsultan",
+   "data"
+  ],
+  "alat": [
+   "Excel"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ },
+ {
+  "judul": {
+   "id": "Eksplorasi statistik kualitas produksi",
+   "en": "Production quality statistics"
+  },
+  "bidang": [
+   "data",
+   "supply-chain"
+  ],
+  "alat": [
+   "R"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ },
+ {
+  "judul": {
+   "id": "Simulasi antrean layanan",
+   "en": "Service queue simulation"
+  },
+  "bidang": [
+   "riset-operasi",
+   "konsultan"
+  ],
+  "alat": [
+   "Python"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ },
+ {
+  "judul": {
+   "id": "Dashboard kinerja persediaan",
+   "en": "Inventory performance dashboard"
+  },
+  "bidang": [
+   "data",
+   "supply-chain"
+  ],
+  "alat": [
+   "SQL",
+   "JavaScript"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ },
+ {
+  "judul": {
+   "id": "Kelayakan investasi dan skenario",
+   "en": "Investment feasibility scenarios"
+  },
+  "bidang": [
+   "konsultan"
+  ],
+  "alat": [
+   "Excel",
+   "R"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
+ }
+]

@@ -1,0 +1,54 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhamad Faqih | Portofolio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2314273d'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='white'>MF</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f0;--ink:#14273d;--soft:#52657a;--line:#c5d1cc;--panel:#fff;--stock:#1f7a6d;--alert:#c9820a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1b29;--ink:#e8eef2;--soft:#9fb0c0;--line:#2c4056;--panel:#162638;--stock:#55c2b0;--alert:#f0ad3d;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:32px 20px}a{color:var(--stock)}
+header{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.foto{width:132px;height:132px;border-radius:50%;background:var(--ink) center/cover;color:var(--bg);display:grid;place-items:center;font-size:2.2rem;font-weight:700}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1;margin:0 0 10px;font-stretch:118%;font-weight:800}
+h2{font-stretch:110%;font-size:1.7rem;line-height:1.2;margin:56px 0 12px}h3{margin:28px 0 6px}
+nav a{margin-right:18px;font-weight:600}
+figure{margin:24px 0;background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:6px}
+button{font:inherit;padding:6px 14px;margin-right:6px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+svg{width:100%;height:auto;display:block;font-size:12px;fill:var(--soft)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:440px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:right}td:first-child,th:first-child{text-align:left}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:var(--soft)}
+</style></head><body><main><p><a href="index.html">Kembali ke portofolio</a></p>
+<header><div class="foto" id="foto">MF</div><div><h1>Muhamad Faqih</h1>
+<div>Mahasiswa Matematika IPB University. Tertarik pada supply chain, FMCG, konsultan, dan riset operasi.</div><nav id="kontak"></nav></div></header>
+
+<h2>Kapan memesan, dan berapa banyak?</h2>
+<p>Proyek peramalan permintaan dan jadwal pemesanan untuk satu produk ritel. Dalam simulasi 2018 berbasis asumsi biaya, jadwal optimal menurunkan biaya pesan dan simpan stok akhir bulan sebesar <b>12,9%</b> dibanding memesan tiap bulan.</p>
+<figure><button id="bO" aria-pressed="true">Pemesanan optimal</button><button id="bS" aria-pressed="false">Pemesanan standar</button>
+<svg id="g" viewBox="0 0 760 280" role="img" aria-label="Tingkat stok per bulan selama 2018"></svg>
+<figcaption id="ket" aria-live="polite"></figcaption></figure>
+
+<h3>Masalah</h3><p>Permintaan naik turun mengikuti musim, dengan puncak di Juli. Stok harus cukup tanpa menumpuk.</p>
+<h3>Metode</h3><p>Empat model ramalan dilatih pada data 2013–2016 dan diuji pada 2017. Model dekomposisi (MAE 3,84 unit per hari, patokan naive 5,10) menjadi masukan untuk safety stock, ROP, EOQ, dan model MILP.</p>
+<h3>Hasil</h3><div class="scroll"><table><tr><th>Ukuran</th><th>Standar</th><th>Optimal</th><th>Perubahan</th></tr>
+<tr><td>Jumlah pesan</td><td>12</td><td>6</td><td>−50%</td></tr><tr><td>Total biaya (Rp)</td><td>1.842.000</td><td>1.604.500</td><td>−12,9%</td></tr><tr><td>Stok tertinggi (unit)</td><td>921</td><td>1.705</td><td>+85%</td></tr></table></div>
+<p>Jika stok yang berputar sepanjang bulan ikut dihitung, penghematannya 9,4%.</p>
+<h3>Keterbatasan</h3><p>Lead time dan biaya adalah asumsi, ramalan dianggap pasti dalam model MILP, serta promosi dan kapasitas gudang belum dimodelkan.</p>
+<h3>Berkas</h3><p><a href="files/laporan.pdf">Laporan (PDF)</a><br><a href="files/analisis_permintaan.py">Kode peramalan</a><br><a href="files/optimasi_pemesanan.py">Kode optimasi MILP</a><br><a href="files/kebijakan_stok.xlsx" download>Kalkulator stok (Excel)</a><br><a href="https://data.mendeley.com/datasets/xwmbk7n3c8/1">Sumber data (Mendeley, CC BY 4.0)</a></p>
+<footer></footer></main>
+<script>
+// ISI DI SINI
+const PROFIL={email:"muhamad.faqih.kerja@gmail.com",linkedin:"https://www.linkedin.com/in/muhamadfaqih2324252627",github:"https://muhamadfaqih2324252627.github.io/",foto:"Foto.png"}; // contoh foto: "foto.jpg"
+const n=document.getElementById('kontak');
+[["Email",PROFIL.email&&"mailto:"+PROFIL.email],["LinkedIn",PROFIL.linkedin],["GitHub",PROFIL.github]].forEach(([t,u])=>{if(u)n.insertAdjacentHTML('beforeend',`<a href="${u}">${t}</a>`)});
+if(PROFIL.foto){const f=document.getElementById('foto');f.style.backgroundImage=`url("${PROFIL.foto}")`;f.textContent=""}
+const D=[471,459,619,700,767,843,900,784,727,674,724,515],O=[930,0,1319,0,1610,0,1684,0,1401,0,1239,0];
+function gambar(opt){let s=21,h='',p=[];const x=i=>40+i*59,y=v=>245-v*.125;
+D.forEach((d,i)=>{const a=s+(opt?O[i]:d);s=a-d;p.push(`${x(i)},${y(a)}`,`${x(i+1)},${y(s)}`);h+=`<text x="${x(i)+16}" y="268">${"JFMAMJJASOND"[i]}</text>`});
+[0,500,1000,1500].forEach(v=>h+=`<line x1="40" x2="748" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="0" y="${y(v)+4}">${v}</text>`);
+h+=`<line x1="40" x2="748" y1="${y(21)}" y2="${y(21)}" stroke="var(--alert)" stroke-width="2" stroke-dasharray="5 4"/><polyline points="${p.join(' ')}" fill="none" stroke="var(--stock)" stroke-width="3"/>`;
+document.getElementById('g').innerHTML=h;
+document.getElementById('ket').textContent=(opt?"6 kali pesan, biaya Rp1.604.500.":"12 kali pesan, biaya Rp1.842.000.")+" Garis hijau: stok (unit). Garis putus-putus: stok pengaman 21 unit.";
+bO.setAttribute('aria-pressed',opt);bS.setAttribute('aria-pressed',!opt)}
+bO.onclick=()=>gambar(true);bS.onclick=()=>gambar(false);gambar(true);
+</script></body></html>
