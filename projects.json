@@ -144,10 +144,16 @@
   "alat": [
    "R"
   ],
-  "angka": null,
-  "ket": null,
-  "data": null,
-  "link": null
+  "angka": "23% → 11%",
+  "ket": {
+   "id": "kaleng cacat sebelum dan sesudah penyetelan",
+   "en": "defective cans before and after adjustment"
+  },
+  "data": {
+   "id": "Data publik (paket R qcc)",
+   "en": "Public data (R qcc package)"
+  },
+  "link": "kualitas.html"
  },
  {
   "judul": {
