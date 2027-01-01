@@ -26,3 +26,8 @@ main>a[href="index.html"]:hover,main>p>a[href="index.html"]:hover{background:var
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px 0}
 .tile{display:flex;flex-direction:column;align-items:center;gap:6px;width:104px;padding:14px 6px;background:var(--card);color:var(--ink)!important;border:2px solid var(--line);border-radius:16px;font-weight:700;font-size:14px;text-decoration:none;margin:0!important}
 a.tile:hover{border-color:var(--a);transform:translateY(-3px)}.tile span{height:40px;display:grid;place-items:center}.tile b{font-size:30px}.tile img{max-width:40px;max-height:40px}
+/* kontak ringkas: pil mendatar */
+#kontak.tiles,.foot .tiles{gap:8px}
+#kontak .tile,.foot .tile{flex-direction:row;width:auto;padding:6px 14px;gap:6px;border-radius:99px;font-size:13px;border-width:1px}
+#kontak .tile span,.foot .tile span{height:18px}#kontak .tile b,.foot .tile b{font-size:15px}#kontak .tile img,.foot .tile img{max-width:18px;max-height:18px}
+.foot .tile{background:transparent;color:#fff!important;border-color:#ffffff55}
