@@ -16,7 +16,7 @@ const $=i=>document.getElementById(i);let D=[],lang="id",diam=matchMedia('(prefe
 let pilih=new URLSearchParams(location.search).get('bidang');if(!B[pilih])pilih=null;
 [["Email",PROFIL.email&&"mailto:"+PROFIL.email],["LinkedIn",PROFIL.linkedin],["GitHub",PROFIL.github]].forEach(([t,u])=>{if(u)$('kontak').insertAdjacentHTML('beforeend',kotak(t,u))});
 $('foto').style.backgroundImage=`url("${PROFIL.foto}")`;
-function tampil(){const t=T[lang],n=lang=="id"?0:1,jadi=D.filter(p=>p.link);document.documentElement.lang=lang;
+function tampil(){const t=T[lang],n=lang=="id"?0:1,jadi=D.filter(p=>p.link&&(!pilih||p.bidang.includes(pilih)));document.documentElement.lang=lang;
 $('intro').textContent=t[0];$('h1').textContent=t[1];$('h2').textContent=t[2];$('bhs').textContent=t[10];$('jeda').textContent=diam?t[8]:t[7];
 $('hit').innerHTML=`<div><b>${jadi.length}</b>${t[4]}</div>`+Object.keys(B).map(k=>`<div><b>${jadi.filter(p=>p.bidang.includes(k)).length}</b>${B[k][n]}</div>`).join('');
 $('filter').innerHTML=[null,...Object.keys(B)].map(k=>`<button data-k="${k||''}" aria-pressed="${k==pilih}">${k?B[k][n]:t[3]}</button>`).join('');

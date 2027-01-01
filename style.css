@@ -53,3 +53,7 @@ a.tile:hover{border-color:var(--a);transform:translateY(-3px)}.tile span{height:
 #rel h3{font-size:17px;line-height:1.35;min-height:2.7em;color:var(--ink);display:flex;align-items:center;justify-content:center}
 #rel .k-bid{min-height:2.9em}#rel .k-alat{min-height:2.9em;font-weight:700;color:var(--ink)}#rel .k-data{min-height:2.9em;font-size:12px}
 #rel .k-btn{margin-top:auto;display:block;min-height:40px;line-height:36px}#rel a.k-btn{border:2px solid var(--c);border-radius:99px;font-weight:800;color:var(--ink);text-decoration:none}#rel a.k-btn:hover{background:var(--c);color:#fff}
+
+.top .menu{display:none}@media(max-width:600px){.top .menu{display:block}.top:not(.buka)>:not(.menu){display:none}.top.buka{flex-direction:column;align-items:stretch;text-align:center}}
+.unggul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.unggul a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:6px solid var(--a);border-radius:16px;padding:16px}.unggul b{display:block;font-size:1.2rem;color:var(--a)}
+#alat .tile{cursor:pointer}#alat .tile:hover{border-color:var(--a)}.salin{display:block;margin:0 auto 12px}

@@ -34,7 +34,7 @@ if(i>=0){
  main.append(el(`<div class="pn">${ke(i-1,'← Proyek sebelumnya')}${ke(i+1,'Proyek berikutnya →')}</div>`));
  return}
 // halaman utama
-const lamaran=new URLSearchParams(location.search).get('mode')==='lamaran',rel=document.getElementById('rel');
+const lamaran=modeLamaran(),rel=document.getElementById('rel');
 main.append(el(`<section id="tentang"><h2>Tentang saya</h2><p>${CFG.tentang}</p><ol class="lini">${CFG.linimasa.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join('')}</ol></section>`));
 top.insertBefore(el('<a href="#tentang">👤 Tentang</a>'),tg);
 const cari=el('<input type="search" class="cari" placeholder="Cari proyek atau alat: SQL, R, Python" aria-label="Cari proyek" name="cari-proyek" autocomplete="off">');rel.before(cari);
@@ -49,3 +49,31 @@ document.getElementById('bhs').addEventListener('click',()=>simpan('bhs',documen
 // penghitung kunjungan publik; tampil hanya jika diaktifkan di pengaturan GoatCounter
 document.addEventListener('DOMContentLoaded',()=>{if(!CFG.goatcounter)return;
 fetch(`https://${CFG.goatcounter}.goatcounter.com/counter/TOTAL.json`).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const f=document.querySelector('.foot');f.insertAdjacentHTML('beforeend',`<p>👀 Total kunjungan situs: <b>${d.count}</b></p>`)}).catch(()=>{})});
+
+function modeLamaran(){const m=new URLSearchParams(location.search).get('mode');try{if(m)sessionStorage.setItem('mode',m);return (m||sessionStorage.getItem('mode'))==='lamaran'}catch(e){return m==='lamaran'}}
+const EN={'🏠 Beranda':'🏠 Home','📊 Proyek':'📊 Projects','🛠️ Keahlian':'🛠️ Skills','✉️ Kontak':'✉️ Contact','👤 Tentang':'👤 About','📄 Unduh CV':'📄 Download CV','Kembali ke portofolio':'Back to portfolio','← Proyek sebelumnya':'← Previous project','Proyek berikutnya →':'Next project →','Tentang saya':'About me','Keahlian':'Skills','Proyek unggulan':'Featured projects','🔗 Salin link':'🔗 Copy link'};
+const UNGGUL={'':['depot','penjualan','kualitas'],'supply-chain':['depot','permintaan','rute'],'riset-operasi':['depot','rute','permintaan'],'konsultan':['laba','penjualan'],'data':['penjualan','kualitas','permintaan']};
+document.addEventListener('DOMContentLoaded',()=>{
+const top=document.querySelector('.top'),main=document.querySelector('main'),idx=!!document.getElementById('rel');
+const bahasa=()=>{try{return localStorage.getItem('bhs')||'id'}catch(e){return 'id'}};
+// menu ringkas di HP
+const menu=el('<button class="tb menu" aria-label="Menu" aria-expanded="false">☰ Menu</button>');top.prepend(menu);
+menu.onclick=()=>menu.setAttribute('aria-expanded',top.classList.toggle('buka'));top.addEventListener('click',e=>{if(e.target.tagName==='A')top.classList.remove('buka')});
+let unggul;
+if(idx){unggul=el('<section><h2 data-t="Proyek unggulan">Proyek unggulan</h2><div class="unggul"></div></section>');document.getElementById('h1').before(unggul);
+ const alat=document.getElementById('alat'),cari=document.querySelector('.cari');
+ const pilihAlat=e=>{const t=e.target.closest('.tile');if(!t)return;cari.value=t.lastChild.textContent.trim();cari.dispatchEvent(new Event('input'));document.getElementById('h2').scrollIntoView()};
+ alat.addEventListener('click',pilihAlat);alat.addEventListener('keydown',e=>{if(e.key==='Enter')pilihAlat(e)});
+ new MutationObserver(()=>alat.querySelectorAll('.tile').forEach(t=>{t.tabIndex=0;t.setAttribute('role','button')})).observe(alat,{childList:true})}
+else{const h=document.querySelector('.ringkas');if(h){const b=el('<button class="salin" data-t="🔗 Salin link">🔗 Salin link</button>');h.after(b);
+ b.onclick=()=>navigator.clipboard.writeText(location.origin+location.pathname).then(()=>{b.textContent=bahasa()=='en'?'✓ Copied':'✓ Tersalin';setTimeout(ganti,1500)},()=>{b.textContent=location.href})}}
+const isiUnggul=()=>{if(!idx)return;const e=bahasa()=='en',k=new URLSearchParams(location.search).get('bidang')||'';
+ unggul.querySelector('.unggul').innerHTML=(UNGGUL[k]||UNGGUL['']).map(n=>{const x=R[n+'.html'][e?1:0];return `<a href="${n}.html"><b>${x[2]}</b><span>${x[0]}</span></a>`}).join('')};
+function ganti(){const e=bahasa()=='en',tr=id=>e&&EN[id]||id;
+ document.querySelectorAll('.top a,main>a[href="index.html"],main>p>a[href="index.html"],.pn a,#tentang h2,#alat,h2[data-t],.salin,main>h2').forEach(x=>{if(x.id==='alat'||x.id==='h1'||x.id==='h2')return;if(!x.dataset.t){const t=x.textContent.trim();if(!EN[t])return;x.dataset.t=t}x.textContent=tr(x.dataset.t)});
+ const cv=top.querySelector('a[download]');if(cv)cv.textContent=tr('📄 Unduh CV');
+ const c=document.querySelector('.cari');if(c)c.placeholder=e?'Search projects or tools: SQL, R, Python':'Cari proyek atau alat: SQL, R, Python';
+ const t=document.getElementById('tentang');if(t){t.querySelector('p').textContent=e?CFG.tentangEn:CFG.tentang;t.querySelector('ol').innerHTML=(e?CFG.linimasaEn:CFG.linimasa).map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}
+ isiUnggul()}
+document.addEventListener('click',e=>{if(e.target.closest('#bhs,.top .tb:not(.menu),#filter button'))setTimeout(ganti,30)});
+ganti();setTimeout(ganti,400)});

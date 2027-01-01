@@ -23,3 +23,14 @@ Mahasiswa Matematika IPB University. Proyek analisis dan optimasi di bidang Supp
 Lalu buka http://localhost:8000. Kebutuhan pustaka Python ada di `requirements.txt`.
 
 Link lamaran (tanpa kartu coming soon): `/?mode=lamaran&bidang=supply-chain`
+
+## Menjalankan kode tiap proyek
+Pasang pustaka: `pip install -r requirements.txt`, lalu jalankan dari folder `files/`.
+
+| Proyek | Perintah | File yang harus diunduh dulu ke `files/` |
+|---|---|---|
+| Peramalan | `python analisis_permintaan.py`, `python optimasi_pemesanan.py` | `dataset.xlsx` (kolom date, sales) dari [Mendeley](https://data.mendeley.com/datasets/xwmbk7n3c8/1) |
+| Rute | `python rute_cvrp.py` | `Loggi-n401-k23.vrp` dan `.sol` dari [CVRPLib](https://galgos.inf.puc-rio.br/cvrplib/en/mission) |
+| Depot | `python rute_cvrp.py` **lebih dulu** (membuat `hasil.json`), lalu `python depot.py` | sama dengan proyek rute |
+| Penjualan | `python analisis_sql.py` | `online_retail_II.xlsx` dari [UCI](https://archive.ics.uci.edu/dataset/502/online+retail+ii) |
+| Kualitas | `Rscript kualitas.R` | sudah tersedia |
