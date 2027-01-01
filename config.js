@@ -1,7 +1,7 @@
 // GANTI data bertanda [CONTOH] di sini.
 const CFG={
  cv:"files/CV-contoh.pdf",
- goatcounter:"",  // isi kode akun GoatCounter, mis. "faqih"; kosong = statistik mati
+ goatcounter:"portofolio-faqih",  // isi kode akun GoatCounter, mis. "faqih"; kosong = statistik mati
  tentang:"[CONTOH] Lorem ipsum dolor sit amet. Saya tertarik memecahkan masalah bisnis dengan model matematika.",
  linimasa:[
   ["2023","Lulus MAN 13 Jakarta Selatan (Matematika dan IPA)"],
