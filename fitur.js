@@ -41,7 +41,7 @@ const cari=el('<input type="search" class="cari" placeholder="Cari proyek atau a
 const hias=()=>{const q=cari.value.trim().toLowerCase();rel.querySelectorAll('article').forEach(a=>{
  const link=a.querySelector('a')?.getAttribute('href'),art=a.querySelector('.art');
  const alat=a.innerText.toLowerCase();a.hidden=(lamaran&&!link)||(q&&!(q.length<3?alat.split(/[\s,]+/).includes(q):alat.includes(q)));
- const d=KARTU[link];if(d&&art&&!art.dataset.g){const m=Math.max(...d);art.dataset.g=1;art.innerHTML=`<text x="0" y="12">${SATUAN[link]}</text>`+d.map((v,n)=>`<rect x="${50+n*60}" y="${95-v/m*75}" width="42" height="${v/m*75}" rx="5" fill="${n?'var(--c)':'#aab1d6'}"/><text x="${71+n*60}" y="${90-v/m*75}" text-anchor="middle">${v}</text><text x="${71+n*60}" y="109" text-anchor="middle">${link=='penjualan.html'?['pelanggan','omzet'][n]:['awal','akhir'][n]}</text>`).join('')}})};
+ const d=KARTU[link];if(d&&art&&!art.dataset.g){const m=Math.max(...d);art.dataset.g=1;art.setAttribute('viewBox','0 0 200 135');art.innerHTML=`<text x="100" y="12" text-anchor="middle">${SATUAN[link]}</text>`+d.map((v,n)=>{const h=v/m*68,x=50+n*62;return `<rect x="${x}" y="${112-h}" width="42" height="${h}" rx="5" fill="${n?'var(--c)':'#aab1d6'}"/><text x="${x+21}" y="${106-h}" text-anchor="middle">${v.toLocaleString('id-ID')}</text><text x="${x+21}" y="130" text-anchor="middle">${link=='penjualan.html'?['pelanggan','omzet'][n]:['awal','akhir'][n]}</text>`}).join('')}})};
 new MutationObserver(hias).observe(rel,{childList:true});cari.oninput=hias;hias();
 if(bhs=='en')setTimeout(()=>document.getElementById('bhs').click(),100);
 document.getElementById('bhs').addEventListener('click',()=>simpan('bhs',document.documentElement.lang))});
