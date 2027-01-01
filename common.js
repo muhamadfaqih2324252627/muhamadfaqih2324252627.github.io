@@ -15,3 +15,6 @@ if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{le
 const IKON={Python:'🐍',Excel:'📊',JavaScript:'⚡',SQL:'🗄️',R:'📈',SPSS:'🧮',Email:'✉️',LinkedIn:'💼',GitHub:'💻'};
 const kotak=(n,u)=>`<${u?`a href="${u}"`:'div'} class="tile"><span><b>${IKON[n]||'🔧'}</b><img src="logo/${n.toLowerCase()}.png" alt="" onload="this.previousSibling.remove()" onerror="this.remove()"></span>${n}</${u?'a':'div'}>`;
 document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('.foot');f.querySelectorAll('a').forEach(a=>a.remove());f.insertAdjacentHTML('beforeend','<div class="tiles">'+kotak('Email','mailto:muhamad.faqih.kerja@gmail.com')+kotak('LinkedIn','https://www.linkedin.com/in/muhamadfaqih2324252627')+kotak('GitHub','https://github.com/muhamadfaqih2324252627')+'</div>')});
+
+const GARIS={Email:'M3 6h18v12H3zM3 7l9 7 9-7',LinkedIn:'M3 8h18v12H3zM9 8V4h6v4M3 13h18',GitHub:'M8 6l-6 6 6 6M16 6l6 6-6 6'};
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.querySelectorAll('.tile').forEach(t=>{const p=GARIS[t.textContent.trim()],s=t.querySelector('span b');if(p&&s)s.innerHTML=`<svg class="ik" viewBox="0 0 24 24"><path d="${p}"/></svg>`}),50));

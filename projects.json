@@ -100,40 +100,6 @@
  },
  {
   "judul": {
-   "id": "Penjadwalan asisten dengan ILP",
-   "en": "Assistant scheduling with ILP"
-  },
-  "bidang": [
-   "riset-operasi"
-  ],
-  "alat": [
-   "Python",
-   "Excel"
-  ],
-  "angka": null,
-  "ket": null,
-  "data": null,
-  "link": null
- },
- {
-  "judul": {
-   "id": "Studi kasus: mengapa laba turun",
-   "en": "Case study: why profit fell"
-  },
-  "bidang": [
-   "konsultan",
-   "data"
-  ],
-  "alat": [
-   "Excel"
-  ],
-  "angka": null,
-  "ket": null,
-  "data": null,
-  "link": null
- },
- {
-  "judul": {
    "id": "Eksplorasi statistik kualitas produksi",
    "en": "Production quality statistics"
   },
@@ -154,6 +120,47 @@
    "en": "Public data (R qcc package)"
   },
   "link": "kualitas.html"
+ },
+ {
+  "judul": {
+   "id": "Studi kasus: mengapa laba turun",
+   "en": "Case study: why profit fell"
+  },
+  "bidang": [
+   "konsultan",
+   "data"
+  ],
+  "alat": [
+   "Excel",
+   "JavaScript"
+  ],
+  "angka": "−55,3%",
+  "ket": {
+   "id": "perubahan laba saat penjualan naik",
+   "en": "profit change while sales grew"
+  },
+  "data": {
+   "id": "Data simulasi",
+   "en": "Simulated data"
+  },
+  "link": "laba.html"
+ },
+ {
+  "judul": {
+   "id": "Penjadwalan asisten dengan ILP",
+   "en": "Assistant scheduling with ILP"
+  },
+  "bidang": [
+   "riset-operasi"
+  ],
+  "alat": [
+   "Python",
+   "Excel"
+  ],
+  "angka": null,
+  "ket": null,
+  "data": null,
+  "link": null
  },
  {
   "judul": {

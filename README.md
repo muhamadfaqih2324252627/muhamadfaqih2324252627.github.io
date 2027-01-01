@@ -1,11 +1,25 @@
-# Peramalan permintaan dan jadwal pemesanan
-Simulasi berbasis asumsi biaya: jadwal MILP memangkas frekuensi pesan 50% dan biaya pesan + simpan stok akhir bulan 12,9% (9,4% bila stok berputar ikut dihitung).
-- Model ramalan: dekomposisi, MAE 3,84 unit/hari (naive musiman 5,10), uji 2017.
-- Data: https://data.mendeley.com/datasets/xwmbk7n3c8/1 (CC BY 4.0)
+# Portofolio Muhamad Faqih
+Mahasiswa Matematika IPB University. Proyek analisis dan optimasi di bidang Supply Chain, Riset Operasi, Konsultan, dan Data.
 
-## Menjalankan
-    pip install -r requirements.txt
-    python files/analisis_permintaan.py   # perlu dataset.xlsx (kolom date, sales) di folder kerja
-    python files/optimasi_pemesanan.py
+**Situs:** https://muhamadfaqih2324252627.github.io/
 
-Keterbatasan: lead time dan biaya adalah asumsi; promosi dan kapasitas gudang belum dimodelkan.
+| No | Proyek | Alat | Hasil utama | Jenis data |
+|---|---|---|---|---|
+| 1 | [Peramalan dan jadwal pemesanan](permintaan.html) | Python, Excel | -12,9% biaya pesan + simpan | Publik + asumsi |
+| 2 | [Optimasi rute](rute.html) | Python | -9,2% jarak | Benchmark publik |
+| 3 | [Analisis penjualan](penjualan.html) | SQL, Python | 25% pelanggan, 69% pendapatan | Publik |
+| 4 | [Lokasi depot](depot.html) | Python | -53,3% jarak | Benchmark + asumsi |
+| 5 | [Kualitas produksi](kualitas.html) | R | Cacat 23,1% ke 11,1% | Publik |
+| 6 | [Mengapa laba turun](laba.html) | Excel | Laba -55,3% | Simulasi |
+
+## Struktur
+- `*.html`: halaman utama dan proyek
+- `projects.json`: daftar proyek pada carousel
+- `config.js`: CV, Tentang saya, statistik pengunjung
+- `files/`: kode, data, dan laporan
+
+## Menjalankan lokal
+    python -m http.server
+Lalu buka http://localhost:8000. Kebutuhan pustaka Python ada di `requirements.txt`.
+
+Link lamaran (tanpa kartu coming soon): `/?mode=lamaran&bidang=supply-chain`

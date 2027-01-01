@@ -31,3 +31,17 @@ a.tile:hover{border-color:var(--a);transform:translateY(-3px)}.tile span{height:
 #kontak .tile,.foot .tile{flex-direction:row;width:auto;padding:6px 14px;gap:6px;border-radius:99px;font-size:13px;border-width:1px}
 #kontak .tile span,.foot .tile span{height:18px}#kontak .tile b,.foot .tile b{font-size:15px}#kontak .tile img,.foot .tile img{max-width:18px;max-height:18px}
 .foot .tile{background:transparent;color:#fff!important;border-color:#ffffff55}
+
+.tile span b{display:flex;line-height:1}svg.ik{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:0}
+#kontak .tile,.foot .tile{align-items:center;justify-content:center;line-height:1;min-height:36px}#kontak .tile span,.foot .tile span{display:flex;align-items:center;width:18px;height:18px}
+#rel.semua{flex-wrap:wrap;justify-content:center;overflow:visible}#rel.semua article{flex:0 1 300px}[hidden]{display:none!important}
+:root{--gelap:0}@media(prefers-color-scheme:dark){:root{--gelap:1}}
+:root[data-theme=light]{--gelap:0;--bg:#f6f7fc;--ink:#1c2145;--soft:#56608a;--line:#d8dcee;--card:#fff;--a:#3b5bdb;color-scheme:light}
+:root[data-theme=dark]{--gelap:1;--bg:#121530;--ink:#eceefa;--soft:#aab1d6;--line:#323866;--card:#1b1f42;--a:#8ea2ff;color-scheme:dark}
+.top .tb{color:#fff;border:0;background:#0003;margin:0;padding:4px 14px}
+.ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}.ringkas div{background:var(--card);border:1px solid var(--line);border-bottom:5px solid var(--c);border-radius:14px;padding:12px;text-align:center}.ringkas b{display:block;font-size:1.15rem}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.toc a{font-size:13px;padding:2px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none}h2{scroll-margin-top:12px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px}.pn a{padding:10px 18px;border:2px solid var(--a);border-radius:99px;text-decoration:none;font-weight:700}
+.naik{position:fixed;right:16px;bottom:16px;display:none;background:var(--a);color:var(--bg);margin:0}.naik.ada{display:block}
+.cari{display:block;width:min(100%,420px);margin:0 auto 12px;padding:10px 18px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.lini{list-style:none;padding-left:20px}.lini li{margin:8px 0}.lini b{color:var(--c);margin-right:8px}

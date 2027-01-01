@@ -1,12 +1,12 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muhamad Faqih | Portofolio</title>
+<title>Muhamad Faqih | Portofolio</title><meta property="og:type" content="website"><meta property="og:title" content="Muhamad Faqih | Portofolio"><meta property="og:description" content="Portofolio analisis dan optimasi Muhamad Faqih"><meta property="og:url" content="https://muhamadfaqih2324252627.github.io/"><meta property="og:image" content="https://muhamadfaqih2324252627.github.io/og.png">
 
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c2145'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='white'>MF</text></svg>"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script src="common.js"></script></head><body><main><button id="bhs" style="float:right">English</button>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c2145'/><text x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' text-anchor='middle' fill='white'>MF</text></svg>"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script src="common.js"></script><script src="config.js"></script><script src="fitur.js"></script></head><body><main><button id="bhs" style="float:right">English</button>
 <header><div id="foto" role="img" aria-label="Foto Muhamad Faqih"></div><div><h1>Muhamad Faqih</h1><div id="intro"></div><nav id="kontak" class="tiles"></nav></div></header>
 <h2 id="h1"></h2><div class="hit" id="hit"></div>
 <h2 id="h2"></h2><div id="filter"></div><div id="rel" tabindex="0"></div>
-<button id="prev" aria-label="Sebelumnya">‹</button><button id="next" aria-label="Berikutnya">›</button><button id="jeda"></button>
+<button id="prev" aria-label="Sebelumnya">‹</button><button id="next" aria-label="Berikutnya">›</button><button id="jeda"></button><button id="semua" aria-pressed="false"></button>
 <footer></footer><h2>Keahlian</h2><div id="alat" class="tiles"></div></main><script>
 const PROFIL={email:"muhamad.faqih.kerja@gmail.com",linkedin:"https://www.linkedin.com/in/muhamadfaqih2324252627",github:"https://github.com/muhamadfaqih2324252627",foto:"Foto.png"};
 const B={"supply-chain":["Supply Chain","Supply Chain"],"riset-operasi":["Riset Operasi","Operations Research"],"konsultan":["Konsultan","Consulting"],"data":["Data","Data"]};
@@ -20,11 +20,14 @@ function tampil(){const t=T[lang],n=lang=="id"?0:1,jadi=D.filter(p=>p.link);docu
 $('intro').textContent=t[0];$('h1').textContent=t[1];$('h2').textContent=t[2];$('bhs').textContent=t[10];$('jeda').textContent=diam?t[8]:t[7];
 $('hit').innerHTML=`<div><b>${jadi.length}</b>${t[4]}</div>`+Object.keys(B).map(k=>`<div><b>${jadi.filter(p=>p.bidang.includes(k)).length}</b>${B[k][n]}</div>`).join('');
 $('filter').innerHTML=[null,...Object.keys(B)].map(k=>`<button data-k="${k||''}" aria-pressed="${k==pilih}">${k?B[k][n]:t[3]}</button>`).join('');
-$('rel').innerHTML=D.filter(p=>!pilih||p.bidang.includes(pilih)).map(p=>`<article data-b="${p.link=='rute.html'?'riset-operasi':p.bidang[0]}" class="${p.link?'':'soon'}">${art(p.link=='rute.html'?'riset-operasi':p.bidang[0])}${p.link?`<div class="big">${p.angka}</div><small>${p.ket[lang]}</small>`:`<b>${t[5]}</b>`}<h3>${p.judul[lang]}</h3><small>${p.bidang.map(k=>B[k][n]).join(', ')}<br>${p.alat.join(', ')}</small>${p.link?`<small>${p.data[lang]}</small><a href="${p.link}">${t[6]}</a>`:''}</article>`).join('');
+$('rel').innerHTML=D.filter(p=>!pilih||p.bidang.includes(pilih)).map(p=>`<article data-b="${p.link=='rute.html'?'riset-operasi':p.bidang[0]}" class="${p.link?'':'soon'}">${art(p.link=='rute.html'?'riset-operasi':p.bidang[0])}${p.link?`<div class="big">${p.angka}</div><small>${p.ket[lang]}</small>`:`<b>${t[5]}</b>`}<small><b>${lang=="id"?"Proyek":"Project"} ${D.indexOf(p)+1}</b></small><h3>${p.judul[lang]}</h3><small>${p.bidang.map(k=>B[k][n]).join(', ')}<br>${p.alat.join(', ')}</small>${p.link?`<small>${p.data[lang]}</small><a href="${p.link}">${t[6]}</a>`:''}</article>`).join('');
 $('alat').innerHTML=[...new Set(jadi.flatMap(p=>p.alat))].map(a=>kotak(a)).join('')}
 const geser=a=>{const r=$('rel'),ujung=a>0&&r.scrollLeft+r.clientWidth>=r.scrollWidth-5;ujung?r.scrollTo({left:0,behavior:'smooth'}):r.scrollBy({left:a*316,behavior:'smooth'})};
 $('filter').onclick=e=>{if(e.target.dataset.k===undefined)return;pilih=e.target.dataset.k||null;history.replaceState(null,'',pilih?'?bidang='+pilih:location.pathname);tampil()};
 $('bhs').onclick=()=>{lang=lang=="id"?"en":"id";tampil()};$('prev').onclick=()=>geser(-1);$('next').onclick=()=>geser(1);$('jeda').onclick=()=>{diam=!diam;tampil()};
 setInterval(()=>{const r=$('rel');if(!diam&&!r.matches(':hover,:focus-within'))geser(1)},3500);
 fetch('projects.json').then(r=>r.json()).then(d=>{D=d;tampil()}).catch(()=>{$('rel').textContent='projects.json tidak bisa dibaca.'});
+</script><script>
+(()=>{const b=$('semua'),r=$('rel'),tulis=()=>{const on=r.classList.contains('semua');b.textContent=on?(lang=="id"?"Tampilan geser":"Slider view"):(lang=="id"?"Lihat semua":"View all");b.setAttribute('aria-pressed',on);['prev','next','jeda'].forEach(i=>$(i).hidden=on)};
+b.onclick=()=>{r.classList.toggle('semua');r.scrollLeft=0;tulis()};$('bhs').addEventListener('click',tulis);tulis()})();
 </script></body></html>
