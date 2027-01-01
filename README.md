@@ -5,12 +5,12 @@ Mahasiswa Matematika IPB University. Proyek analisis dan optimasi di bidang Supp
 
 | No | Proyek | Alat | Hasil utama | Jenis data |
 |---|---|---|---|---|
-| 1 | [Peramalan dan jadwal pemesanan](permintaan.html) | Python, Excel | -12,9% biaya pesan + simpan | Publik + asumsi |
-| 2 | [Optimasi rute](rute.html) | Python | -9,2% jarak | Benchmark publik |
-| 3 | [Analisis penjualan](penjualan.html) | SQL, Python | 25% pelanggan, 69% pendapatan | Publik |
-| 4 | [Lokasi depot](depot.html) | Python | -53,3% jarak | Benchmark + asumsi |
-| 5 | [Kualitas produksi](kualitas.html) | R | Cacat 23,1% ke 11,1% | Publik |
-| 6 | [Mengapa laba turun](laba.html) | Excel | Laba -55,3% | Simulasi |
+| 1 | [Peramalan dan jadwal pemesanan](https://muhamadfaqih2324252627.github.io/permintaan.html) | Python, Excel | -12,9% biaya pesan + simpan | Publik + asumsi |
+| 2 | [Optimasi rute](https://muhamadfaqih2324252627.github.io/rute.html) | Python | -9,2% jarak | Benchmark publik |
+| 3 | [Analisis penjualan](https://muhamadfaqih2324252627.github.io/penjualan.html) | SQL, Python | 25% pelanggan, 69% pendapatan | Publik |
+| 4 | [Lokasi depot](https://muhamadfaqih2324252627.github.io/depot.html) | Python | -53,3% jarak | Benchmark + asumsi |
+| 5 | [Kualitas produksi](https://muhamadfaqih2324252627.github.io/kualitas.html) | R | Cacat 23,1% ke 11,1% | Publik |
+| 6 | [Mengapa laba turun](https://muhamadfaqih2324252627.github.io/laba.html) | Excel | Laba -55,3% | Simulasi |
 
 ## Struktur
 - `*.html`: halaman utama dan proyek

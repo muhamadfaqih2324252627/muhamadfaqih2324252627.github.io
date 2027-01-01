@@ -37,7 +37,7 @@ if(i>=0){
 const lamaran=new URLSearchParams(location.search).get('mode')==='lamaran',rel=document.getElementById('rel');
 main.append(el(`<section id="tentang"><h2>Tentang saya</h2><p>${CFG.tentang}</p><ol class="lini">${CFG.linimasa.map(([t,d])=>`<li><b>${t}</b> ${d}</li>`).join('')}</ol></section>`));
 top.insertBefore(el('<a href="#tentang">👤 Tentang</a>'),tg);
-const cari=el('<input type="search" class="cari" placeholder="Cari proyek atau alat: SQL, R, Python" aria-label="Cari proyek">');rel.before(cari);
+const cari=el('<input type="search" class="cari" placeholder="Cari proyek atau alat: SQL, R, Python" aria-label="Cari proyek" name="cari-proyek" autocomplete="off">');rel.before(cari);
 const hias=()=>{const q=cari.value.trim().toLowerCase();rel.querySelectorAll('article').forEach(a=>{
  const link=a.querySelector('a')?.getAttribute('href'),art=a.querySelector('.art');
  const alat=a.innerText.toLowerCase();a.hidden=(lamaran&&!link)||(q&&!(q.length<3?alat.split(/[\s,]+/).includes(q):alat.includes(q)));
@@ -45,3 +45,7 @@ const hias=()=>{const q=cari.value.trim().toLowerCase();rel.querySelectorAll('ar
 new MutationObserver(hias).observe(rel,{childList:true});cari.oninput=hias;hias();
 if(bhs=='en')setTimeout(()=>document.getElementById('bhs').click(),100);
 document.getElementById('bhs').addEventListener('click',()=>simpan('bhs',document.documentElement.lang))});
+
+// penghitung kunjungan publik; tampil hanya jika diaktifkan di pengaturan GoatCounter
+document.addEventListener('DOMContentLoaded',()=>{if(!CFG.goatcounter)return;
+fetch(`https://${CFG.goatcounter}.goatcounter.com/counter/TOTAL.json`).then(r=>r.ok?r.json():Promise.reject()).then(d=>{const f=document.querySelector('.foot');f.insertAdjacentHTML('beforeend',`<p>👀 Total kunjungan situs: <b>${d.count}</b></p>`)}).catch(()=>{})});
